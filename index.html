@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Правила дозапису GoITeens</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #667085;
+      --border: #e4e7ec;
+      --primary: #5b4cf0;
+      --primary-hover: #4a3bd8;
+      --primary-soft: #f0eeff;
+      --green-bg: #ecfdf3;
+      --green-text: #027a48;
+      --green-border: #abefc6;
+      --red-bg: #fef3f2;
+      --red-text: #b42318;
+      --red-border: #fecdca;
+      --amber-bg: #fffaeb;
+      --amber-text: #b54708;
+      --amber-border: #fedf89;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(16, 24, 40, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #12b76a;
+    }
+    .sync-dot.fallback { background: #f79009; }
+
+    .btn-outline {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-outline:hover {
+      border-color: #cfd4dc;
+      background: #f9fafb;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: #eaecf0;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475467;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(16, 24, 40, 0.08);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    /* Quick Check Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #344054;
+      margin-bottom: 6px;
+    }
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    select:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #344054;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: #c5cbe3; background: #fafafe; }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Verdict */
+    .verdict {
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .verdict.yes { background: var(--green-bg); border-color: var(--green-border); }
+    .verdict.no { background: var(--red-bg); border-color: var(--red-border); }
+    .verdict.warn { background: var(--amber-bg); border-color: var(--amber-border); }
+
+    .verdict-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .verdict.yes .verdict-title { color: var(--green-text); }
+    .verdict.no .verdict-title { color: var(--red-text); }
+    .verdict.warn .verdict-title { color: var(--amber-text); }
+
+    .verdict-sub {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #344054;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .meta-chip {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(16,24,40,0.08);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #344054;
+    }
+
+    .cond-box {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(16,24,40,0.08);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .cond-box h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #475467;
+    }
+    .cond-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+    .cond-box li { margin-bottom: 4px; }
+
+    /* Copy template */
+    .template-wrap {
+      margin-top: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .template-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .template-header span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #344054;
+    }
+    .template-text {
+      width: 100%;
+      min-height: 150px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+      background: #f9fafb;
+      resize: vertical;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary.copied { background: #12b76a; }
+
+    /* Directory */
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 720px) {
+      .filters { grid-template-columns: 1fr; }
+    }
+    .course-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .course-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 1px 4px rgba(16,24,40,0.03);
+    }
+    .course-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .course-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .age-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f2f4f7;
+      color: #344054;
+      white-space: nowrap;
+    }
+    .status-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .status-pill.yes { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .status-pill.no { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .status-pill.warn { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .course-detail {
+      font-size: 13px;
+      color: #475467;
+      white-space: pre-line;
+    }
+    .course-detail strong { color: #1f2430; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 40, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(16,24,40,0.2);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-head h2 { margin: 0; font-size: 19px; }
+    .close-btn {
+      background: #f2f4f7;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .legend-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      font-size: 14px;
+    }
+    .legend-item:last-child { border-bottom: none; }
+    .legend-item strong { display: block; margin-bottom: 2px; color: var(--text); }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Правила дозапису GoITeens</h1>
+        <div class="sync-badge">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Синхронізація з Google Таблицею…</span>
+        </div>
+      </div>
+      <button class="btn-outline" id="openLegendBtn">Легенда та загальні правила</button>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="checker">Швидка перевірка</button>
+      <button class="tab-btn" data-tab="directory">Усі курси та правила</button>
+    </div>
+
+    <!-- TAB 1: CHECKER -->
+    <section id="tab-checker">
+      <div class="card">
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="courseSelect">1. Оберіть курс</label>
+            <select id="courseSelect"></select>
+          </div>
+
+          <div id="lessonPickerWrap">
+            <label class="field-label">2. На який урок за розкладом у LMS плануєте дозаписати?</label>
+            <div class="pill-group" id="lessonPills">
+              <button type="button" class="pill active" data-lesson="1">1-ша зустріч</button>
+              <button type="button" class="pill" data-lesson="2">2-га зустріч</button>
+              <button type="button" class="pill" data-lesson="3">3-тя зустріч</button>
+              <button type="button" class="pill" data-lesson="4">4-та зустріч</button>
+              <button type="button" class="pill" data-lesson="5">5-та+ зустріч</button>
+            </div>
+            <div class="field-hint" id="lessonHint">1-ша зустріч — перший урок за розкладом у LMS (як його бачить клієнт).</div>
+          </div>
+
+          <div id="expWrap" class="hidden">
+            <label class="field-label">3. Чи є в дитини досвід? (оцінка МІКа на пробному занятті)</label>
+            <div class="pill-group" id="expPills">
+              <button type="button" class="pill active" data-exp="no">Без досвіду</button>
+              <button type="button" class="pill" data-exp="yes">З досвідом</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="verdictContainer"></div>
+    </section>
+
+    <!-- TAB 2: DIRECTORY -->
+    <section id="tab-directory" class="hidden">
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Пошук курсу (наприклад, Minecraft, GameDev, Design)…" />
+        <select id="ageFilter">
+          <option value="all">Усі категорії</option>
+          <option value="KIDS">KIDS</option>
+          <option value="JUNIOR">JUNIOR</option>
+          <option value="PRO">PRO</option>
+        </select>
+        <select id="statusFilter">
+          <option value="all">Усі статуси</option>
+          <option value="yes">Можна дозаписувати</option>
+          <option value="no">Заборонено (лише з 0-го)</option>
+          <option value="warn">Особливі умови</option>
+        </select>
+      </div>
+      <div class="course-list" id="courseList"></div>
+    </section>
+
+    <footer>
+      Джерело даних: <a href="https://docs.google.com/spreadsheets/d/1ZqbXLNw93yl5A68g9mXoeWg-6RIeLsmsUxvztG14jeU/edit" target="_blank" rel="noopener">Google Таблиця «Правила дозапису учнів GoITeens»</a> · Не додавати учня менш ніж за 24 години до заняття.
+    </footer>
+  </div>
+
+  <!-- Legend Modal -->
+  <div class="modal-backdrop" id="legendModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Легенда та загальні правила</h2>
+        <button class="close-btn" id="closeLegendBtn" aria-label="Закрити">&times;</button>
+      </div>
+      <div id="legendBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_ID = "1ZqbXLNw93yl5A68g9mXoeWg-6RIeLsmsUxvztG14jeU";
+    const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("Правила дозапису")}`;
+
+    // Fallback data synced from Google Sheet (32 courses)
+    const FALLBACK_COURSES = [
+      { age: "KIDS", name: "Логіка+ (logic+)", status: "Ні — лише з 0-го заняття", zero: "Так", window: "Дозапис заборонено (старт нової групи з 0-го заняття)", cond: "• Обов’язкове вступне 0-ве заняття в програмі.
+• Знайомство з форматом онлайн-занять і платформою.", note: "Дошкільний напрям.", maxNoExp: 0, maxExp: 0, expSplit: false, complexSW: false, swText: "доступ до Google Meet, LMS та Canva" },
+      { age: "KIDS", name: "Підготовка до школи (School Preparation)", status: "Ні — лише з 0-го заняття", zero: "Так", window: "Дозапис заборонено (старт нової групи з 0-го заняття)", cond: "• Обов’язкове вступне 0-ве заняття в програмі.
+• Знайомство з форматом онлайн-занять і платформою.", note: "Дошкільний напрям.", maxNoExp: 0, maxExp: 0, expSplit: false, complexSW: false, swText: "доступ до Google Meet, LMS та Canva" },
+      { age: "KIDS", name: "Швидкочитання (ReadFast)", status: "Ні — лише з 0-го заняття", zero: "Так", window: "Дозапис заборонено (старт нової групи з 0-го заняття)", cond: "• Обов’язкове вступне 0-ве заняття в програмі.
+• Знайомство з форматом онлайн-занять і платформою.", note: "Дошкільний напрям.", maxNoExp: 0, maxExp: 0, expSplit: false, complexSW: false, swText: "доступ до Google Meet, LMS та Canva" },
+      { age: "KIDS", name: "Painting Kids (від паперу до планшета)", status: "Ні — лише з 0-го заняття", zero: "Так", window: "Дозапис заборонено (старт нової групи з 0-го заняття)", cond: "• Обов’язкове вступне 0-ве заняття в програмі.
+• Підготовка матеріалів і знайомство з форматом уроку.", note: "—", maxNoExp: 0, maxExp: 0, expSplit: false, complexSW: false, swText: "матеріали для малювання та доступ до Google Meet" },
+      { age: "KIDS", name: "Scratch", status: "Так (за умови самопідготовки)", zero: "Так", window: "• Без досвіду: 1-ша або 2-га зустріч (0-ве заняття або 1-ша тема в LMS).
+• З досвідом: до 3-ї зустрічі вкл. (2-га тема в LMS).", cond: "• Вхід у вебверсію Scratch у браузері.
+• Опрацьовані матеріали пропущених уроків у LMS.", note: "Рівень досвіду визначає МІК на пробному занятті.", maxNoExp: 2, maxExp: 3, expSplit: true, complexSW: false, swText: "вхід у вебверсію Scratch у браузері Google Chrome" },
+      { age: "KIDS", name: "Roblox Kids", status: "Так (за умови самопідготовки)", zero: "Так", window: "• Без досвіду: 1-ша зустріч (0-ве заняття / старт).
+• З досвідом: до 2-ї зустрічі вкл. (1-ша тема в LMS).", cond: "• Встановлений Roblox Studio, робочий акаунт і дозволи.
+• Опрацьовані матеріали пропущених уроків у LMS.
+• Попередити батьків, що на курсі немає вивчення Lua.", note: "Рівень досвіду визначає МІК на пробному занятті.", maxNoExp: 1, maxExp: 2, expSplit: true, complexSW: true, swText: "встановлений Roblox Studio та робочий акаунт із налаштованими дозволами" },
+      { age: "KIDS", name: "Minecraft Kids / Kids TAB", status: "Так (за умови самопідготовки)", zero: "Так", window: "• Без досвіду: 1-ша зустріч (0-ве заняття / старт).
+• З досвідом: до 2-ї зустрічі вкл. (1-ша тема в LMS).", cond: "• Встановлений Minecraft Education, робочий акаунт.
+• Опрацьовані матеріали пропущених уроків у LMS.", note: "Рівень досвіду визначає МІК на пробному занятті.", maxNoExp: 1, maxExp: 2, expSplit: true, complexSW: false, swText: "встановлений Minecraft Education та робочий акаунт" },
+      { age: "KIDS", name: "Art KIDS (iPad / Android)", status: "Так (за умови самопідготовки)", zero: "Так", window: "До 2-ї зустрічі вкл. (1-ша тема в LMS)", cond: "• Встановлений Procreate або SketchBook, перевірено запуск і стилус.
+• Опрацьовані матеріали пропущених уроків у LMS.", note: "—", maxNoExp: 2, maxExp: 2, expSplit: false, complexSW: false, swText: "встановлений Procreate (iPad) або SketchBook (Android) та справний стилус" },
+      { age: "KIDS", name: "Математика 1–4", status: "Так (за умови самопідготовки)", zero: "Ні", window: "Протягом першого місяця навчання", cond: "• Доступ до LMS і базові навички роботи з платформою.
+• Опрацьовані пропущені теми.
+• Попередити викладача.", note: "—", maxNoExp: 4, maxExp: 4, expSplit: false, complexSW: false, swText: "доступ до Google Meet, LMS та Canva" },
+      { age: "JUNIOR", name: "Roblox Junior", status: "Так (за умови самопідготовки)", zero: "Так", window: "• Без досвіду: 1-ша зустріч (0-ве заняття / старт).
+• З досвідом: до 3-ї зустрічі вкл. (2-га тема в LMS).
+• Перехід після Roblox Kids — із заняття № 12.", cond: "• Встановлений Roblox Studio, робочий акаунт.
+• Опрацьовані матеріали пропущених уроків у LMS; короткий зріз знань.", note: "Рівень досвіду визначає МІК на пробному занятті.", maxNoExp: 1, maxExp: 3, expSplit: true, complexSW: true, swText: "встановлений Roblox Studio та робочий акаунт" },
+      { age: "JUNIOR", name: "Minecraft Junior / Junior TAB", status: "Так (за умови самопідготовки)", zero: "Так", window: "• Без досвіду: 1-ша зустріч (0-ве заняття / старт).
+• З досвідом: до 3-ї зустрічі вкл. (2-га тема в LMS).", cond: "• Встановлений Minecraft Education, робочий акаунт.
+• Опрацьовані матеріали пропущених уроків у LMS.", note: "Рівень досвіду визначає МІК на пробному занятті.", maxNoExp: 1, maxExp: 3, expSplit: true, complexSW: false, swText: "встановлений Minecraft Education та робочий акаунт" },
+      { age: "JUNIOR", name: "Python Junior", status: "Так (за умови самопідготовки)", zero: "Ні", window: "• Без досвіду: 1-ша зустріч (1-ша тема в LMS).
+• З досвідом: до 2-ї зустрічі вкл. (2-га тема в LMS).", cond: "• Встановлене та перевірене ПЗ.
+• Опрацьовані матеріали пропущених уроків у LMS; за потреби — зріз знань.", note: "Рівень досвіду визначає МІК на пробному занятті.", maxNoExp: 1, maxExp: 2, expSplit: true, complexSW: true, swText: "встановлене середовище для Python та Google Chrome" },
+      { age: "JUNIOR", name: "Frontend Junior", status: "Так (за умови самопідготовки)", zero: "Ні", window: "• Без досвіду: 1-ша зустріч (1-ша тема в LMS).
+• З досвідом: до 2-ї зустрічі вкл. (2-га тема в LMS).", cond: "• Встановлене та перевірене ПЗ.
+• Опрацьовані матеріали пропущених уроків у LMS.", note: "Рівень досвіду визначає МІК на пробному занятті.", maxNoExp: 1, maxExp: 2, expSplit: true, complexSW: true, swText: "встановлене ПЗ для Frontend (VS Code) та Google Chrome" },
+      { age: "JUNIOR", name: "GameDev Junior", status: "Так (за умови самопідготовки)", zero: "Ні", window: "До 2-ї зустрічі вкл.", cond: "• Встановлений Unity, перевірено запуск.
+• За труднощів із встановленням — написати менеджеру щонайменше за 2 год до уроку.
+• Самостійно опрацювати матеріали 1-го уроку в LMS.", note: "—", maxNoExp: 2, maxExp: 2, expSplit: false, complexSW: true, swText: "встановлений і перевірений Unity" },
+      { age: "JUNIOR", name: "Art JUN (iPad / Android)", status: "Так (за умови самопідготовки)", zero: "Ні", window: "До 2-ї зустрічі вкл.", cond: "• Встановлений Procreate або SketchBook, перевірено запуск і стилус.
+• Опрацьовані матеріали 1-го уроку в LMS.", note: "—", maxNoExp: 2, maxExp: 2, expSplit: false, complexSW: false, swText: "встановлений Procreate (iPad) або SketchBook (Android) та справний стилус" },
+      { age: "JUNIOR", name: "Design Junior", status: "Так (за умови самопідготовки)", zero: "Ні", window: "До 2–3-ї зустрічі вкл.", cond: "• Доступ до браузера, реєстрація у вебсервісах (Canva, Photopea, WIX).
+• Опрацьовані матеріали пропущених уроків у LMS.", note: "—", maxNoExp: 3, maxExp: 3, expSplit: false, complexSW: false, swText: "доступ до Google Chrome та реєстрація у Canva, Photopea, WIX" },
+      { age: "JUNIOR", name: "Math NEW 5–6", status: "Так (за умови самопідготовки)", zero: "Ні", window: "Протягом першого місяця навчання", cond: "• Доступ до LMS і Canva.
+• Опрацьовані пропущені теми.
+• Попередити викладача.", note: "—", maxNoExp: 4, maxExp: 4, expSplit: false, complexSW: false, swText: "доступ до Google Meet, LMS та Canva" },
+      { age: "JUNIOR", name: "LetMe Teens (7–8 / 9–10 років)", status: "Лише на старті розділу", zero: "Ні", window: "Лише на старті нового розділу (заняття 1, 13, 25, 37)", cond: "• Попередити батьків про сформовану групову динаміку.
+• Перевірити доступи до Google Meet і LMS (без Canva).", note: "—", special: "section", maxNoExp: 1, maxExp: 1, expSplit: false, complexSW: false, swText: "доступ до Google Meet і LMS (Canva не потрібна)" },
+      { age: "JUNIOR", name: "Майстерня лідерства Junior (11–12 років)", status: "Рекомендовано зі старту", zero: "Ні", window: "Рекомендовано на старті курсу або нового розділу", cond: "• Попередити батьків про сформовану групову динаміку.
+• Перевірити доступи до Google Meet і LMS.", note: "—", special: "recommend", maxNoExp: 4, maxExp: 4, expSplit: false, complexSW: false, swText: "доступ до Google Meet, Google-акаунту, Canva та LMS" },
+      { age: "PRO", name: "Python Pro", status: "Так (за умови самопідготовки)", zero: "Ні", window: "• Без досвіду: 1-ша зустріч (1-ша тема в LMS).
+• З досвідом: до 2-ї зустрічі вкл. (2-га тема в LMS).", cond: "• Встановлене та перевірене ПЗ.
+• Опрацьовані матеріали пропущених уроків у LMS; короткий зріз знань.", note: "Рівень досвіду визначає МІК на пробному занятті.", maxNoExp: 1, maxExp: 2, expSplit: true, complexSW: true, swText: "встановлений Python та Google Chrome" },
+      { age: "PRO", name: "Frontend Pro", status: "Так (за умови самопідготовки)", zero: "Ні", window: "• Без досвіду: 1-ша зустріч (1-ша тема в LMS).
+• З досвідом: до 2-ї зустрічі вкл. (2-га тема в LMS).", cond: "• Встановлене та перевірене ПЗ.
+• За труднощів із встановленням — написати менеджеру щонайменше за 2 год до уроку.
+• Опрацьовані матеріали пропущених уроків у LMS; зріз знань.", note: "Рівень досвіду визначає МІК на пробному занятті.", maxNoExp: 1, maxExp: 2, expSplit: true, complexSW: true, swText: "встановлене ПЗ для Frontend (VS Code) та Google Chrome" },
+      { age: "PRO", name: "GameDev Pro", status: "Так (за умови самопідготовки)", zero: "Ні", window: "До 2-ї зустрічі вкл.", cond: "• Встановлений Unity, перевірено запуск.
+• За труднощів із встановленням — написати менеджеру щонайменше за 2 год до уроку.
+• Самостійно опрацювати матеріали 1-го уроку в LMS.", note: "—", maxNoExp: 2, maxExp: 2, expSplit: false, complexSW: true, swText: "встановлений і перевірений Unity" },
+      { age: "PRO", name: "Art Pro", status: "Так (за умови самопідготовки)", zero: "Ні", window: "До 2-ї зустрічі вкл.", cond: "• Встановлений SketchBook або Procreate, перевірено запуск і стилус.
+• Опрацьовані матеріали 1-го уроку в LMS.", note: "—", maxNoExp: 2, maxExp: 2, expSplit: false, complexSW: false, swText: "встановлений SketchBook або Procreate та справний стилус" },
+      { age: "PRO", name: "Anime", status: "Так (за умови самопідготовки)", zero: "Ні", window: "До 2-ї зустрічі вкл.", cond: "• Встановлений SketchBook або Procreate, перевірено запуск і стилус.
+• Опрацьовані матеріали 1-го уроку в LMS.", note: "—", maxNoExp: 2, maxExp: 2, expSplit: false, complexSW: false, swText: "встановлений SketchBook або Procreate та справний стилус" },
+      { age: "PRO", name: "Graphic Design", status: "Так (за умови самопідготовки)", zero: "Ні", window: "До 4-ї зустрічі вкл.", cond: "• Встановлені Photoshop / Illustrator / Lightroom.
+• За труднощів із встановленням — написати менеджеру щонайменше за 2 год до уроку.
+• Переглянуті конспекти / записи пропущених занять.", note: "—", maxNoExp: 4, maxExp: 4, expSplit: false, complexSW: true, swText: "встановлені Photoshop, Illustrator, Lightroom" },
+      { age: "PRO", name: "Motion Design", status: "Так (за умови самопідготовки)", zero: "Ні", window: "До 4-ї зустрічі вкл.", cond: "• Встановлені Premiere Pro / After Effects / MediaCoder.
+• За труднощів із встановленням — написати менеджеру щонайменше за 2 год до уроку.
+• Переглянуті конспекти / записи пропущених занять.", note: "Суворо 14–17 років.", maxNoExp: 4, maxExp: 4, expSplit: false, complexSW: true, swText: "встановлені Premiere Pro, After Effects, MediaCoder" },
+      { age: "PRO", name: "Web Design", status: "Так (за умови самопідготовки)", zero: "Ні", window: "До 4-ї зустрічі вкл. (не на 5-ту!)", cond: "• Встановлена десктопна версія Figma.
+• За труднощів із встановленням — написати менеджеру щонайменше за 2 год до уроку.
+• Переглянуті конспекти / записи пропущених занять.", note: "—", maxNoExp: 4, maxExp: 4, expSplit: false, complexSW: true, swText: "встановлена десктопна версія Figma" },
+      { age: "PRO", name: "Interior Design (Sweet Home 3D)", status: "Так (за умови самопідготовки)", zero: "Ні", window: "До 4-ї зустрічі вкл.", cond: "• Встановлена десктопна версія Sweet Home 3D.
+• За труднощів із встановленням — написати менеджеру щонайменше за 2 год до уроку.
+• Переглянуті конспекти / записи пропущених занять.", note: "—", maxNoExp: 4, maxExp: 4, expSplit: false, complexSW: true, swText: "встановлена десктопна версія Sweet Home 3D" },
+      { age: "PRO", name: "AI Creator", status: "Так (за умови самопідготовки)", zero: "Ні", window: "До 4-ї зустрічі вкл.", cond: "• Самостійно переглянути й опрацювати всі пропущені матеріали в LMS.", note: "—", maxNoExp: 4, maxExp: 4, expSplit: false, complexSW: false, swText: "Google Chrome та доступи до LMS і сервісів курсу" },
+      { age: "PRO", name: "Math NEW 7–9", status: "Так (за умови самопідготовки)", zero: "Ні", window: "Протягом першого місяця навчання", cond: "• Доступ до LMS і Canva.
+• Опрацьовані пропущені теми.
+• Попередити викладача.", note: "—", maxNoExp: 4, maxExp: 4, expSplit: false, complexSW: false, swText: "доступ до Google Meet, LMS та Canva" },
+      { age: "PRO", name: "Майстерня лідерства Teens (13–17 років)", status: "Рекомендовано зі старту", zero: "Ні", window: "Рекомендовано на старті курсу або нового розділу", cond: "• Попередити батьків про сформовану групову динаміку.
+• Перевірити доступи до Google Meet і LMS.", note: "—", special: "recommend", maxNoExp: 4, maxExp: 4, expSplit: false, complexSW: false, swText: "доступ до Google Meet, Google-акаунту, Canva та LMS" },
+      { age: "PRO", name: "Підготовка до НМТ", status: "Індивідуально", zero: "Ні", window: "Визначається індивідуально", cond: "• Пройти вхідне тестування з НМТ.
+• Опрацювати матеріали пропущених занять.", note: "—", special: "indiv", maxNoExp: 4, maxExp: 4, expSplit: false, complexSW: false, swText: "доступ до Google Meet та LMS" }
+    ];
+
+    const LEGEND = [
+      { title: "Зустріч (за розкладом у LMS)", text: "Порядковий номер уроку за розкладом у LMS (як його бачить клієнт). Якщо на курсі є вступне 0-ве заняття, то воно вважається 1-ю зустріччю, 1-ша тема — 2-ю зустріччю, 2-га тема — 3-ю зустріччю тощо." },
+      { title: "Тема (за програмою LMS)", text: "Порядковий номер основного навчального уроку в програмі LMS (без урахування вступного 0-го заняття)." },
+      { title: "Правило 24 годин", text: "Не додавати нового учня менш ніж за 24 години до найближчого заняття. Вільне місце в групі саме по собі не є підставою для дозапису." },
+      { title: "Додаткові 0-ві заняття", text: "Для дозапису окремі додаткові 0-ві заняття не проводяться (стандартне 0-ве заняття залишається лише в програмах, де воно передбачене із самого старту). Дозаписаний учень готується за готовими матеріалами в LMS до початку уроку." },
+      { title: "Хто визначає досвід учня", text: "Для всіх курсів із поділом за досвідом рівень визначає МІК на пробному занятті." },
+      { title: "Складне ПЗ (правило 2 годин)", text: "Якщо під час встановлення програми виникають труднощі, клієнт зобов’язаний заздалегідь (щонайменше за 2 години до уроку) написати менеджеру та повідомити, що потрібна допомога. Якщо повідомлення не було — вважається, що ПЗ встановлено й воно працює." },
+      { title: "Непідготовлений учень на уроці", text: "Якщо необхідне ПЗ не встановлено й не перевірено до уроку, дитина бере участь у занятті як спостерігач, а до наступного заняття батьки завершують налаштування. Викладач не зупиняє урок усієї групи." }
+    ];
+
+    let courses = [...FALLBACK_COURSES];
+    let selectedLesson = 1;
+    let selectedExp = "no";
+
+    function ordinalMeeting(n) {
+      if (n === 1) return "1-й";
+      if (n === 2) return "2-й";
+      if (n === 3) return "3-й";
+      if (n === 4) return "4-й";
+      return `${n}-й`;
+    }
+
+    function statusCategory(status) {
+      const s = (status || "").toLowerCase();
+      if (s.includes("ні")) return "no";
+      if (s.includes("так")) return "yes";
+      return "warn";
+    }
+
+    function buildClientMessage(course, lessonNum, isAllowed) {
+      if (!isAllowed) {
+        return `Вітаємо! Дякуємо за інтерес до курсу «${course.name}» 💛\n\nНа цьому курсі діти починають навчання разом із самого старту групи (вступного 0-го заняття), щоб усім було комфортно опанувати формат і матеріали. Зараз найближча група вже рухається за програмою, тому ми запрошуємо [Ім’я дитини] приєднатися до наступного запуску.\n\nЩойно з’являться точні дати старту нової групи, ми одразу напишемо вам і допоможемо закріпити місце!`;
+      }
+      const swLine = course.swText || "усі необхідні програми для курсу";
+      const lessonLabel = lessonNum >= 5 ? "5-й+" : ordinalMeeting(lessonNum);
+      return `Вітаємо! Дуже раді бачити [Ім’я дитини] у нашій групі курсу «${course.name}» 💛\nПерше заняття відбудеться вже на ${lessonLabel} зустрічі за розкладом у LMS.\n\nЩоб дитині було максимально комфортно одразу включитися в практику разом з іншими, просимо підготувати до початку уроку кілька простих кроків:\n1. Зазирнути в LMS та переглянути матеріали попередніх занять.\n2. Перевірити, чи все готово для роботи: ${swLine}.\n3. Якщо раптом зі встановленням виникнуть будь-які труднощі — напишіть нам, будь ласка, щонайменше за 2 години до уроку, і ми із задоволенням допоможемо все налаштувати. Якщо повідомлення не буде, ми розумітимемо, що все вже готово до старту.\n\nЯкщо не встигнете підготувати програму до уроку, дитина все одно зможе бути присутньою як спостерігач і познайомитися з групою, а до наступного заняття потрібно буде завершити налаштування (якщо знадобиться наша підказка або допомога — ми завжди на зв’язку).`;
+    }
+
+    function parseCSVLine(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === "," && !inQuotes) { row.push(cell); cell = ""; }
+        else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cell); rows.push(row); row = []; cell = "";
+        } else { cell += ch; }
+      }
+      if (cell.length || row.length) { row.push(cell); rows.push(row); }
+      return rows;
+    }
+
+    async function loadFromSheet() {
+      const dot = document.getElementById("syncDot");
+      const txt = document.getElementById("syncText");
+      try {
+        const res = await fetch(CSV_URL);
+        if (!res.ok) throw new Error("Network error");
+        const csv = await res.text();
+        const rows = parseCSVLine(csv).filter(r => r.length >= 6 && r[1] && r[1].trim() !== "Курс");
+        if (rows.length >= 10) {
+          const fallbackMap = new Map(FALLBACK_COURSES.map(c => [c.name.toLowerCase(), c]));
+          courses = rows.map(r => {
+            const name = r[1].trim();
+            const fb = fallbackMap.get(name.toLowerCase()) || {};
+            return {
+              age: (r[0] || fb.age || "").trim(),
+              name,
+              status: (r[2] || fb.status || "").trim(),
+              zero: (r[3] || fb.zero || "Ні").trim(),
+              window: (r[4] || fb.window || "").trim(),
+              cond: (r[5] || fb.cond || "").trim(),
+              note: (r[6] || fb.note || "—").trim(),
+              expSplit: fb.expSplit ?? (r[4] || "").toLowerCase().includes("без досвіду"),
+              maxNoExp: fb.maxNoExp ?? (statusCategory(r[2]) === "no" ? 0 : 2),
+              maxExp: fb.maxExp ?? (statusCategory(r[2]) === "no" ? 0 : 4),
+              special: fb.special,
+              swText: fb.swText || "усі необхідні програми для курсу"
+            };
+          });
+          dot.classList.remove("fallback");
+          txt.textContent = `Актуальні дані з Google Таблиці (${courses.length} курсів)`;
+        } else {
+          throw new Error("Empty sheet");
+        }
+      } catch (e) {
+        dot.classList.add("fallback");
+        txt.textContent = `Офлайн-копія бази (${courses.length} курсів)`;
+      }
+      populateCourseSelect();
+      renderVerdict();
+      renderDirectory();
+    }
+
+    function populateCourseSelect() {
+      const sel = document.getElementById("courseSelect");
+      const current = sel.value;
+      sel.innerHTML = "";
+      ["KIDS", "JUNIOR", "PRO"].forEach(group => {
+        const items = courses.filter(c => c.age === group);
+        if (!items.length) return;
+        const og = document.createElement("optgroup");
+        og.label = group;
+        items.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c.name;
+          opt.textContent = c.name;
+          og.appendChild(opt);
+        });
+        sel.appendChild(og);
+      });
+      if (current && courses.some(c => c.name === current)) sel.value = current;
+      else sel.value = "Minecraft Kids / Kids TAB";
+    }
+
+    function renderVerdict() {
+      const courseName = document.getElementById("courseSelect").value;
+      const course = courses.find(c => c.name === courseName) || courses[0];
+      const expWrap = document.getElementById("expWrap");
+      const lessonHint = document.getElementById("lessonHint");
+
+      if (course.expSplit) expWrap.classList.remove("hidden");
+      else expWrap.classList.add("hidden");
+
+      if (course.zero === "Так") {
+        lessonHint.textContent = "На цьому курсі є вступне 0-ве заняття в програмі: 1-ша зустріч = 0-ве заняття, 2-га зустріч = 1-ша тема, 3-тя зустріч = 2-га тема.";
+      } else {
+        lessonHint.textContent = "На цьому курсі немає 0-го заняття: 1-ша зустріч = 1-ша тема в LMS, 2-га зустріч = 2-га тема тощо.";
+      }
+
+      const cat = statusCategory(course.status);
+      let vClass = "yes", vIcon = "✅", vTitle = "Можна дозаписувати", vSub = "";
+      let isAllowed = true;
+
+      if (cat === "no") {
+        vClass = "no"; vIcon = "⛔"; vTitle = "Дозапис заборонено";
+        vSub = "Приєднання можливе лише на старт нової групи з вступного 0-го заняття.";
+        isAllowed = false;
+      } else if (course.special === "indiv") {
+        vClass = "warn"; vIcon = "🟡"; vTitle = "Визначається індивідуально";
+        vSub = "Для цього курсу рішення щодо дозапису ухвалюється індивідуально після вхідного тестування.";
+      } else if (course.special === "section") {
+        if (selectedLesson === 1) {
+          vClass = "yes"; vIcon = "✅"; vTitle = "Можна записувати (старт розділу)";
+          vSub = "Вхід дозволено на старті нового розділу: заняття 1, 13, 25 або 37.";
+        } else {
+          vClass = "warn"; vIcon = "🟡"; vTitle = "Лише на старті розділу (1, 13, 25, 37)";
+          vSub = `На ${selectedLesson}-ту зустріч краще не додавати — дочекайтеся найближчого старту розділу.`;
+          isAllowed = false;
+        }
+      } else if (course.special === "recommend") {
+        if (selectedLesson === 1) {
+          vClass = "yes"; vIcon = "✅"; vTitle = "Можна записувати";
+          vSub = "Оптимальний вхід — на старті курсу або нового розділу.";
+        } else {
+          vClass = "warn"; vIcon = "🟡"; vTitle = "Рекомендовано зі старту";
+          vSub = "Формально обмеження гнучкі, але батьків потрібно попередити про сформовану групову динаміку.";
+        }
+      } else {
+        const limit = course.expSplit ? (selectedExp === "yes" ? course.maxExp : course.maxNoExp) : course.maxNoExp;
+        if (selectedLesson <= limit) {
+          vClass = "yes"; vIcon = "✅"; vTitle = "Можна дозаписувати";
+          vSub = course.expSplit
+            ? `Для учня ${selectedExp === "yes" ? "з досвідом" : "без досвіду"} (за оцінкою МІКа) ${selectedLesson}-ша/га/тя зустріч входить у допустиме вікно.`.replace("-ша/га/тя", selectedLesson === 1 ? "-ша" : selectedLesson === 2 ? "-га" : selectedLesson === 3 ? "-тя" : "-та")
+            : `Зустріч у межах допустимого вікна (${course.window}).`;
+        } else {
+          vClass = "no"; vIcon = "⛔"; vTitle = "Не можна дозаписувати на цей урок";
+          const limText = limit === 1 ? "лише 1-ша зустріч" : `до ${limit}-ї зустрічі вкл.`;
+          vSub = course.expSplit
+            ? `Для учня ${selectedExp === "yes" ? "з досвідом" : "без досвіду"} дозволено ${limText}. Потрібно чекати наступного старту групи.`
+            : `Вікно дозапису для цього курсу — ${limText}. Потрібно чекати наступного старту групи.`;
+          isAllowed = false;
+        }
+      }
+
+      const condItems = (course.cond || "").split(/\n|•/).map(s => s.trim()).filter(Boolean);
+      const msgText = buildClientMessage(course, selectedLesson, isAllowed);
+
+      const html = `
+        <div class="verdict ${vClass}">
+          <div class="verdict-title">${vIcon} ${vTitle}</div>
+          <p class="verdict-sub">${vSub}</p>
+          <div class="meta-row">
+            <span class="meta-chip">${course.age}</span>
+            <span class="meta-chip">0-ве заняття в програмі: ${course.zero}</span>
+            <span class="meta-chip">Вікно: ${course.window.replace(/\n/g, " · ")}</span>
+          </div>
+          <div class="cond-box">
+            <h4>Обов’язкові умови до старту</h4>
+            <ul>${condItems.map(i => `<li>${i}</li>`).join("")}</ul>
+            ${course.note && course.note !== "—" ? `<div style="margin-top:8px;font-size:13px;color:#475467;"><strong>Примітка:</strong> ${course.note}</div>` : ""}
+          </div>
+          <div class="template-wrap">
+            <div class="template-header">
+              <span>Готове повідомлення для клієнта (залишилось підставити ім’я дитини)</span>
+              <button type="button" class="btn-primary" id="copyMsgBtn">Скопіювати повідомлення</button>
+            </div>
+            <textarea class="template-text" id="msgTextarea" readonly>${msgText}</textarea>
+          </div>
+        </div>
+      `;
+      document.getElementById("verdictContainer").innerHTML = html;
+
+      document.getElementById("copyMsgBtn").addEventListener("click", async () => {
+        const ta = document.getElementById("msgTextarea");
+        const btn = document.getElementById("copyMsgBtn");
+        try {
+          await navigator.clipboard.writeText(ta.value);
+        } catch {
+          ta.select();
+          document.execCommand("copy");
+        }
+        btn.textContent = "Скопійовано ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Скопіювати повідомлення";
+          btn.classList.remove("copied");
+        }, 2000);
+      });
+    }
+
+    function renderDirectory() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const age = document.getElementById("ageFilter").value;
+      const st = document.getElementById("statusFilter").value;
+
+      const filtered = courses.filter(c => {
+        const matchQ = !q || c.name.toLowerCase().includes(q) || c.window.toLowerCase().includes(q) || c.cond.toLowerCase().includes(q);
+        const matchAge = age === "all" || c.age === age;
+        const matchSt = st === "all" || statusCategory(c.status) === st;
+        return matchQ && matchAge && matchSt;
+      });
+
+      const list = document.getElementById("courseList");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:#667085;">Нічого не знайдено за вашим запитом.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(c => {
+        const cat = statusCategory(c.status);
+        return `
+          <div class="course-card">
+            <div class="course-card-top">
+              <h3 class="course-name">${c.name}</h3>
+              <span class="age-tag">${c.age}</span>
+            </div>
+            <span class="status-pill ${cat}">${c.status}</span>
+            <div class="course-detail"><strong>0-ве заняття:</strong> ${c.zero}</div>
+            <div class="course-detail"><strong>Вікно:</strong>
+${c.window}</div>
+            <div class="course-detail"><strong>Умови:</strong>
+${c.cond}</div>
+            ${c.note && c.note !== "—" ? `<div class="course-detail"><strong>Примітка:</strong> ${c.note}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Events
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("tab-checker").classList.toggle("hidden", tab !== "checker");
+        document.getElementById("tab-directory").classList.toggle("hidden", tab !== "directory");
+      });
+    });
+
+    document.getElementById("courseSelect").addEventListener("change", renderVerdict);
+
+    document.querySelectorAll("#lessonPills .pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#lessonPills .pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedLesson = parseInt(pill.dataset.lesson, 10);
+        renderVerdict();
+      });
+    });
+
+    document.querySelectorAll("#expPills .pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#expPills .pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedExp = pill.dataset.exp;
+        renderVerdict();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderDirectory);
+    document.getElementById("ageFilter").addEventListener("change", renderDirectory);
+    document.getElementById("statusFilter").addEventListener("change", renderDirectory);
+
+    // Legend modal
+    document.getElementById("legendBody").innerHTML = LEGEND.map(i => `<div class="legend-item"><strong>${i.title}</strong>${i.text}</div>`).join("");
+    const modal = document.getElementById("legendModal");
+    document.getElementById("openLegendBtn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeLegendBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    // Init
+    populateCourseSelect();
+    renderVerdict();
+    renderDirectory();
+    loadFromSheet();
+  </script>
+</body>
+</html>
