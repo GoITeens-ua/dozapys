@@ -153,7 +153,7 @@
       padding: 11px 13px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 15px;
+      font-size: 16px;
       color: var(--text);
       background: #fff;
       outline: none;
@@ -448,7 +448,7 @@
             <select id="courseSelect"></select>
           </div>
 
-          <div id="lessonPickerWrap">
+          <div id="lessonPickerWrap" class="hidden">
             <label class="field-label">2. На який урок за розкладом у LMS плануєте дозаписати?</label>
             <div class="pill-group" id="lessonPills">
               <button type="button" class="pill active" data-lesson="1">1-ша зустріч</button>
@@ -653,6 +653,10 @@
       const sel = document.getElementById("courseSelect");
       const current = sel.value;
       sel.innerHTML = "";
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "— Оберіть курс —";
+      sel.appendChild(placeholder);
       ["KIDS", "JUNIOR", "PRO"].forEach(group => {
         const items = courses.filter(c => c.age === group);
         if (!items.length) return;
@@ -667,13 +671,25 @@
         sel.appendChild(og);
       });
       if (current && courses.some(c => c.name === current)) sel.value = current;
-      else sel.value = "Minecraft Kids / Kids TAB";
+      else sel.value = "";
     }
 
     function renderVerdict() {
       const courseName = document.getElementById("courseSelect").value;
-      const course = courses.find(c => c.name === courseName) || courses[0];
+      const lessonWrap = document.getElementById("lessonPickerWrap");
       const expWrap = document.getElementById("expWrap");
+      const verdictContainer = document.getElementById("verdictContainer");
+
+      if (!courseName) {
+        lessonWrap.classList.add("hidden");
+        expWrap.classList.add("hidden");
+        verdictContainer.innerHTML = "";
+        return;
+      }
+
+      const course = courses.find(c => c.name === courseName);
+      if (!course) return;
+      lessonWrap.classList.remove("hidden");
       const lessonHint = document.getElementById("lessonHint");
 
       if (course.expSplit) expWrap.classList.remove("hidden");
